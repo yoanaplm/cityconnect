@@ -17,4 +17,7 @@ public interface ActivityRepository extends JpaRepository<Activity, UUID> {
 
     @Query("SELECT a FROM Activity a WHERE a.startsAt > :now ORDER BY a.startsAt ASC")
     List<Activity> findAllUpcoming(@Param("now") LocalDateTime now);
+
+    @Query("SELECT a FROM Activity a WHERE a.startsAt > :from AND a.startsAt <= :to ORDER BY a.startsAt ASC")
+    List<Activity> findStartingBetween(@Param("from") LocalDateTime from, @Param("to") LocalDateTime to);
 }

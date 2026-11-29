@@ -8,6 +8,8 @@ import com.cityconnect.main.user.service.UserService;
 import com.cityconnect.main.web.dto.ActivityRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.time.LocalDateTime;
@@ -17,6 +19,7 @@ import java.util.UUID;
 @Service
 public class ActivityService {
 
+    public static final String UPCOMING_ACTIVITIES_CACHE = "upcomingActivities";
     private static final Logger log = LoggerFactory.getLogger(ActivityService.class);
 
     private final ActivityRepository activityRepository;
@@ -27,6 +30,7 @@ public class ActivityService {
         this.userService = userService;
     }
 
+    @CacheEvict(value=UPCOMING_ACTIVITIES_CACHE,allEntries = true)
     @Transactional
     public Activity create(ActivityRequest request) {
         Activity activity = new Activity();
@@ -47,8 +51,11 @@ public class ActivityService {
         return activityRepository.findAllUpcoming(LocalDateTime.now());
     }
 
+
+    @Cacheable(value = UPCOMING_ACTIVITIES_CACHE,key = "#userId")
     @Transactional(readOnly = true)
     public List<Activity> getUpcomingForUser(UUID userId) {
+       log.info("Loading upcoming activities for user {}",userId);
         User user = userService.getById(userId);
         return activityRepository.findUpcomingByCity(user.getCity(), LocalDateTime.now());
     }
@@ -56,6 +63,11 @@ public class ActivityService {
     public Activity getById(UUID id) {
         return activityRepository.findById(id)
                 .orElseThrow(() -> new ActivityNotFoundException("Activity not found."));
+    }
+    @Transactional(readOnly = true)
+    public List<Activity> getStartingWithinHours(int hours) {
+        LocalDateTime now = LocalDateTime.now();
+        return activityRepository.findStartingBetween(now, now.plusHours(hours));
     }
 }
 
