@@ -61,5 +61,15 @@ public class GlobalExceptionHandler {
     public ModelAndView handleParticipationNotFound(ParticipationNotFoundException ex) {
         return buildErrorPage(ex.getMessage());
     }
+    @ExceptionHandler(GroupNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ModelAndView handleGroupNotFound(GroupNotFoundException ex) {
+        return buildErrorPage(ex.getMessage());
+    }
+    @ExceptionHandler(GroupAlreadyExistsException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ModelAndView handleGroupAlreadyExists(GroupAlreadyExistsException ex) {
+        return buildErrorPage(ex.getMessage());
+    }
 
 }

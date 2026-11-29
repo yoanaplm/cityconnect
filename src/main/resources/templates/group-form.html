@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Create a group</title>
+</head>
+<body>
+<h1>Create a group</h1>
+<a th:href="@{/groups}">Back to groups</a>
+
+<form th:action="@{/groups}" th:object="${groupRequest}" method="post">
+  <div>
+    <label for="name">Name</label>
+    <input type="text" id="name" th:field="*{name}">
+    <p th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+
+  </div>
+  <div>
+    <label for="description">Description</label>
+    <textarea id="description" th:field="*{description}"></textarea>
+    <p th:if="${#fields.hasErrors('description')}" th:errors="*{description}">
+
+    </p>
+  </div>
+  <button type="submit">Create</button>
+</form>
+</body>
+</html>

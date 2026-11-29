@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Group</title>
+</head>
+<body>
+<h1 th:text="${group.name}"></h1>
+<a th:href="@{/groups}">Back to groups</a>
+<p th:text="${group.description}"></p>
+<p th:text="'Created by ' + ${group.creatorUsername}"></p>
+<h2>Members</h2>
+<ul>
+    <li th:each="member : ${group.memberUsernames}" th:text="${member}"></li>
+</ul>
+<form th:if="${!group.joined}" th:action="@{/groups/{id}/join(id=${group.id})}" method="post">
+    <button type="submit">Join</button>
+</form>
+<form th:if="${group.joined}" th:action="@{/groups/{id}/leave(id=${group.id})}" method="post">
+    <button type="submit">Leave</button>
+</form>
+
+</body>
+</html>

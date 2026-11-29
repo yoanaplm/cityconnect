@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Groups</title>
+</head>
+<body>
+<h1>Groups near you</h1>
+<a th:href="@{/}">Home</a>
+<a th:href="@{/groups/new}">Create a group</a>
+<p th:if="${groups.isEmpty()}">No groups near you</p>
+<table th:if="${!groups.isEmpty()}">
+    <tr>
+        <th>Name</th>
+        <th>Created by</th>
+        <th>Members</th>
+        <th></th>
+        <th></th>
+    </tr>
+    <tr th:each="group : ${groups}">
+        <td th:text="${group.name}"></td>
+        <td th:text="${group.creatorUsername}"></td>
+        <td th:text="${group.memberUsernames.size()}"></td>
+        <td>
+            <a th:href="@{/groups/{id}(id=${group.id})}">Details</a>
+        </td>
+        <td>
+            <form th:if="${!group.joined}" th:action="@{/groups/{id}/join(id=${group.id})}" method="post">
+                <button type="submit">Join</button>
+            </form>
+            <form th:if="${group.joined}" th:action="@{/groups/{id}/leave(id=${group.id})}" method="post">
+                <button type="submit">Leave</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
