@@ -42,6 +42,7 @@ Both schedules are configured in `application.properties`.
    ./mvnw spring-boot:run
    ```
 4. Open http://localhost:8080.
+5. If your MySQL user has a password, set it in the environment variable DB_PASSWORD.
 
 An admin account is created at startup from the `app.admin.*` properties (default: username `admin`, password `12345678`). It is for local development only.
 
