@@ -1,7 +1,7 @@
 package com.cityconnect.main.participation.client;
 
 
-import com.cityconnect.main.participation.dto.ActivitySummaryResponse;
+
 import com.cityconnect.main.participation.dto.ParticipationRequest;
 import com.cityconnect.main.participation.dto.ParticipationResponse;
 import org.springframework.cloud.openfeign.FeignClient;
@@ -18,9 +18,6 @@ public interface ParticipationClient {
 
     @DeleteMapping("/registrations/{id}")
     void cancel(@PathVariable("id") UUID id);
-
-    @GetMapping("/activities/{activityId}/registrations")
-    ActivitySummaryResponse getSummary(@PathVariable("activityId") UUID activityId);
 
 
 @GetMapping("/users/{userId}/registrations")
