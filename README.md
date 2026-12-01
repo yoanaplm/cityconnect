@@ -22,6 +22,8 @@ Java 21, Spring Boot 4.0.10, Spring MVC with Thymeleaf, Spring Data JPA, Spring 
 
 The code is organised by feature (`user`, `activity`, `group`, `participation`) with a `web` package for controllers and DTOs, plus `config`, `exception` and `scheduling`. Controllers only delegate to services. Services hold the business rules and use repositories. The Feign client in `participation.client` talks to the microservice, which owns all registration data and has its own database.
 
+The microservice repository: https://github.com/yoanaplm/participation-svc.git
+
 ## Pages
 
 Home, login, registration, activities, my activities, groups, group creation, group details, admin activities, admin activity form, and an error page.
